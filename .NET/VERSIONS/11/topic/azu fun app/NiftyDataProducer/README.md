@@ -1,51 +1,48 @@
-# NIFTY data producer
+# NIFTY producer Function
 
-A .NET 11 Azure Function fetches the NSE NIFTY option chain on a configurable timer and publishes each `records.data` item to the local `nse-nifty-events` Event Hub emulator.
+This .NET 11 isolated Azure Function fetches the configured NSE NIFTY option chain and sends each item in `records.data` to the local `nse-nifty-events` Event Hub emulator.
 
 ## Run locally
 
-1. Start Podman's Linux machine: `podman machine start`.
-2. From this folder, accept the emulator license for the current PowerShell session and start Event Hubs with Azurite:
+1. From the solution folder (the parent folder containing `NiftyDataProducer.slnx`), start the Podman machine and emulator:
 
    ```powershell
+   podman machine start
    $env:ACCEPT_EULA = 'Y'
    podman compose -f infra/compose.yaml up -d
    ```
 
-3. Install the .NET 11 SDK and Azure Functions Core Tools v4. The current `local.settings.json` is preconfigured for the local emulator.
-4. Run from the `NiftyDataProducer` project subfolder:
+2. From this Function project folder, start the Function:
 
    ```powershell
-   cd NiftyDataProducer
    dotnet run
    ```
 
-   A fetch runs on startup, then on the configured schedule. Function logs include the number of published events.
-5. Stop the containers from the solution folder: `podman compose -f infra/compose.yaml down`.
+   The Functions SDK starts the host through `dotnet run`. It fetches once on startup, then follows the configured timer. Check the Function logs for the number of published records.
+3. To stop the emulator, return to the solution folder and run `podman compose -f infra/compose.yaml down`.
 
-## Configuration
+The local Function settings are in `local.settings.json`. Do not commit that file; it is ignored by `.gitignore`.
 
-Edit `NiftyDataProducer/local.settings.json`:
+## Settings
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `NSE_EXPIRY` | `22-Dec-2026` | NSE option expiry query value |
+| `NSE_EXPIRY` | `22-Dec-2026` | NSE expiry query parameter |
 | `NSE_SYMBOL` | `NIFTY` | Underlying symbol |
 | `NSE_OPTION_CHAIN_TYPE` | `Indices` | NSE API `type` parameter |
-| `NSE_SCHEDULE` | `0 */30 * * * *` | Six-field NCRONTAB timer schedule |
-| `EVENT_HUB_NAME` | `nse-nifty-events` | Hub configured in the emulator |
-| `EVENT_HUB_CONNECTION` | Local emulator connection | Change to an Azure namespace connection string when moving to Azure |
+| `NSE_SCHEDULE` | `0 */30 * * * *` | Six-field NCRONTAB schedule, every 30 minutes |
+| `EVENT_HUB_NAME` | `nse-nifty-events` | Event Hub entity name |
+| `EVENT_HUB_CONNECTION` | Local emulator connection | Set to an Azure namespace connection string when using Azure |
 
-One event is published per item in `records.data`. Each event has `fetchedAtUtc` and `data` fields; `data` preserves the NSE item including its CE/PE option values.
+Each event contains `fetchedAtUtc` and one `data` item, preserving the NSE CE/PE values and strike price.
 
-## Project map
+## Folder map
 
-- `docs/requirements.md` — sample scope
-- `docs/design.md` — data flow and event shape
-- `docs/runbook.md` — local setup and troubleshooting
-- `infra/` — Event Hubs emulator and Azurite setup
-- `NiftyDataProducer/src/producer/NseOptionChainProducer.cs` — timer, NSE request, and event publishing
-- `NiftyDataProducer/Program.cs` — dependency injection and Event Hubs producer client
-- `NiftyDataProducer/local.settings.json` — local timer, NSE, storage, and Event Hubs settings
+- `src/producer/NseOptionChainProducer.cs` — timer, NSE request, and event publishing
+- `Program.cs` — dependency injection and Event Hubs producer client
+- `NiftyDataProducer.csproj` — .NET 11 and Function package references
+- `local.settings.json` — local timer, NSE, storage, and Event Hubs settings
+- `docs/` — requirements, design, and runbook
+- `infra/` — Event Hubs emulator and Azurite configuration
 
-The emulator is for local development only. Its events are not retained after its container restarts.
+The emulator is for local development. Its events are not retained after a container restart.
