@@ -2,3 +2,8 @@
 **/obj/
 **/local.settings.json
 .vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+**/TestResults/
