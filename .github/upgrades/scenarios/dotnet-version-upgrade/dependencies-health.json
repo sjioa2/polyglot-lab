@@ -1,0 +1,1009 @@
+{
+  "packageGovernance": {
+    "totalDistinctPackages": 32,
+    "totalVersionDriftInstances": 0,
+    "targetFramework": "net11.0",
+    "packages": [
+      {
+        "name": "Azure.Core",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.52.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.52.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Azure.Core.Amqp",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.3.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.3.1",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Azure.Messaging.EventHubs",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "5.12.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "5.12.2",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Azure.Monitor.OpenTelemetry.Exporter",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.7.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.7.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Google.Protobuf",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "3.28.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "3.28.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Grpc.Core.Api",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.65.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.65.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Grpc.Net.Client",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.65.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.65.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Grpc.Net.ClientFactory",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.65.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.65.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Grpc.Net.Common",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.65.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.65.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Amqp",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.7.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.7.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.52.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.52.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Core",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.52.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.52.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Extensions.Abstractions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.3.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.3.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Extensions.Http",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "3.3.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "3.3.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.1.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.1.1",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore.Analyzers",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.4",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.0.4",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Extensions.Timer",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.3.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.3.1",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Grpc",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.52.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.52.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.OpenTelemetry",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.2.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.2.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Sdk",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.1.0",
+        "isCompatible": true,
+        "description": "NuGet package upgrade is recommended",
+        "versions": [
+          {
+            "version": "2.0.7",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": false
+          }
+        ],
+        "upgrade": {
+          "newVersion": "2.1.0"
+        }
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Sdk.Analyzers",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.2.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.2.2",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Azure.Functions.Worker.Sdk.Generators",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.3.6",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.3.6",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Bcl.AsyncInterfaces",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "10.0.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "10.0.3",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "OpenTelemetry",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.15.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.15.3",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "OpenTelemetry.Api",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.15.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.15.3",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "OpenTelemetry.Api.ProviderBuilderExtensions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.15.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.15.3",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "OpenTelemetry.Extensions.Hosting",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.15.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.15.3",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "OpenTelemetry.PersistentStorage.Abstractions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.0.2",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "OpenTelemetry.PersistentStorage.FileSystem",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.0.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.0.2",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.ClientModel",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.10.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.10.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Memory.Data",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "10.0.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "10.0.3",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Reflection.TypeExtensions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.7.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.7.0",
+            "projects": [
+              "NiftyDataProducer"
+            ],
+            "isRecommended": true
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "NiftyDataProducer",
+      "path": "NiftyDataProducer.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net10.0"
+      ],
+      "targetFramework": "net11.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "Azure.Core",
+            "version": "1.52.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E Azure.Core"
+            ]
+          },
+          {
+            "name": "Azure.Core.Amqp",
+            "version": "1.3.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E Azure.Core.Amqp"
+            ]
+          },
+          {
+            "name": "Azure.Messaging.EventHubs",
+            "version": "5.12.2",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Azure.Monitor.OpenTelemetry.Exporter",
+            "version": "1.7.0",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Google.Protobuf",
+            "version": "3.28.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Grpc \u003E Google.Protobuf"
+            ]
+          },
+          {
+            "name": "Grpc.Core.Api",
+            "version": "2.65.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Grpc \u003E Grpc.Net.ClientFactory \u003E Grpc.Net.Client \u003E Grpc.Net.Common \u003E Grpc.Core.Api"
+            ]
+          },
+          {
+            "name": "Grpc.Net.Client",
+            "version": "2.65.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Grpc \u003E Grpc.Net.ClientFactory \u003E Grpc.Net.Client"
+            ]
+          },
+          {
+            "name": "Grpc.Net.ClientFactory",
+            "version": "2.65.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Grpc \u003E Grpc.Net.ClientFactory"
+            ]
+          },
+          {
+            "name": "Grpc.Net.Common",
+            "version": "2.65.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Grpc \u003E Grpc.Net.ClientFactory \u003E Grpc.Net.Client \u003E Grpc.Net.Common"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Amqp",
+            "version": "2.7.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E Microsoft.Azure.Amqp"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker",
+            "version": "2.52.0",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Core",
+            "version": "2.52.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Core"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Extensions.Abstractions",
+            "version": "1.3.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore \u003E Microsoft.Azure.Functions.Worker.Extensions.Abstractions"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Extensions.Http",
+            "version": "3.3.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore \u003E Microsoft.Azure.Functions.Worker.Extensions.Http"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore",
+            "version": "2.1.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore.Analyzers",
+            "version": "1.0.4",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore \u003E Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore.Analyzers"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Extensions.Timer",
+            "version": "4.3.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Grpc",
+            "version": "2.52.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker \u003E Microsoft.Azure.Functions.Worker.Grpc"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.OpenTelemetry",
+            "version": "1.2.0",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Sdk",
+            "version": "2.0.7",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "NuGet package upgrade is recommended",
+            "compatibility": "valid",
+            "recommendedVersion": "2.1.0",
+            "upgrade": {
+              "newVersion": "2.1.0"
+            }
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Sdk.Analyzers",
+            "version": "1.2.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.Sdk \u003E Microsoft.Azure.Functions.Worker.Sdk.Analyzers"
+            ]
+          },
+          {
+            "name": "Microsoft.Azure.Functions.Worker.Sdk.Generators",
+            "version": "1.3.6",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.Sdk \u003E Microsoft.Azure.Functions.Worker.Sdk.Generators"
+            ]
+          },
+          {
+            "name": "Microsoft.Bcl.AsyncInterfaces",
+            "version": "10.0.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E Azure.Core \u003E Microsoft.Bcl.AsyncInterfaces"
+            ]
+          },
+          {
+            "name": "OpenTelemetry",
+            "version": "1.15.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.OpenTelemetry \u003E OpenTelemetry"
+            ]
+          },
+          {
+            "name": "OpenTelemetry.Api",
+            "version": "1.15.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.OpenTelemetry \u003E OpenTelemetry.Api"
+            ]
+          },
+          {
+            "name": "OpenTelemetry.Api.ProviderBuilderExtensions",
+            "version": "1.15.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Microsoft.Azure.Functions.Worker.OpenTelemetry \u003E OpenTelemetry \u003E OpenTelemetry.Api.ProviderBuilderExtensions"
+            ]
+          },
+          {
+            "name": "OpenTelemetry.Extensions.Hosting",
+            "version": "1.15.3",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "NiftyDataProducer.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "OpenTelemetry.PersistentStorage.Abstractions",
+            "version": "1.0.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Monitor.OpenTelemetry.Exporter \u003E OpenTelemetry.PersistentStorage.FileSystem \u003E OpenTelemetry.PersistentStorage.Abstractions"
+            ]
+          },
+          {
+            "name": "OpenTelemetry.PersistentStorage.FileSystem",
+            "version": "1.0.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Monitor.OpenTelemetry.Exporter \u003E OpenTelemetry.PersistentStorage.FileSystem"
+            ]
+          },
+          {
+            "name": "System.ClientModel",
+            "version": "1.10.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E Azure.Core \u003E System.ClientModel"
+            ]
+          },
+          {
+            "name": "System.Memory.Data",
+            "version": "10.0.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E Azure.Core \u003E System.Memory.Data"
+            ]
+          },
+          {
+            "name": "System.Reflection.TypeExtensions",
+            "version": "4.7.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Azure.Messaging.EventHubs \u003E System.Reflection.TypeExtensions"
+            ]
+          }
+        ],
+        "assemblies": [],
+        "projectReferences": [],
+        "frameworkReferences": []
+      }
+    }
+  ]
+}

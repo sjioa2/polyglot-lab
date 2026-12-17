@@ -1,0 +1,514 @@
+{
+  "assessmentRevision": "da292d43-4145-4e57-a11e-677c0d2b821e",
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net11.0",
+    "targetDisplayName": ".NETCoreApp,Version=v11.0"
+  },
+  "analysisStartTime": "2026-12-17T22:02:49.9266899Z",
+  "analysisEndTime": "2026-12-17T22:02:52.6272674Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 1,
+      "issues": 4,
+      "incidents": 14,
+      "effort": 16
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 2,
+        "Optional": 0,
+        "Potential": 12,
+        "Information": 0
+      },
+      "category": {
+        "NuGet": 1,
+        "Project": 1,
+        "Api": 11,
+        "AzureFunctionsUpgrade": 1
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "NiftyDataProducer.csproj",
+      "startingProject": true,
+      "issues": 4,
+      "storyPoints": 16,
+      "properties": {
+        "appName": "NiftyDataProducer",
+        "projectKind": "AzureFunctions",
+        "frameworks": [
+          "net10.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 2,
+        "numberOfCodeFiles": 2,
+        "linesTotal": 92,
+        "linesOfCode": 92,
+        "totalApiScanned": 260,
+        "minLinesOfCodeToChange": 11,
+        "maxLinesOfCodeToChange": 11
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "ed2dfd96-af78-4dbf-bdd5-c41470eea00b",
+          "ruleId": "NuGet.0002",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.Azure.Functions.Worker.Sdk, 2.0.7\n\nRecommendation:\n\nRemove Microsoft.Azure.Functions.Worker.Sdk, and replace with new package Microsoft.Azure.Functions.Worker.Sdk 2.1.0",
+              "protected": "Microsoft.Azure.Functions.Worker.Sdk, 2.0.7\n\nRecommendation:\n\nRemove Microsoft.Azure.Functions.Worker.Sdk, and replace with new package Microsoft.Azure.Functions.Worker.Sdk 2.1.0"
+            },
+            "kind": "File",
+            "path": "NiftyDataProducer.csproj",
+            "snippet": "Microsoft.Azure.Functions.Worker.Sdk, 2.0.7\n\nRecommendation:\n\nRemove Microsoft.Azure.Functions.Worker.Sdk, and replace with new package Microsoft.Azure.Functions.Worker.Sdk 2.1.0",
+            "protectedSnippet": "Microsoft.Azure.Functions.Worker.Sdk, 2.0.7\n\nRecommendation:\n\nRemove Microsoft.Azure.Functions.Worker.Sdk, and replace with new package Microsoft.Azure.Functions.Worker.Sdk 2.1.0",
+            "label": "Microsoft.Azure.Functions.Worker.Sdk 2.0.7",
+            "properties": {
+              "PackageId": "Microsoft.Azure.Functions.Worker.Sdk",
+              "PackageVersion": "2.0.7",
+              "PackageNewVersion": "2.1.0",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "5b7349d4-b103-4297-9957-a4775b8ad0ab",
+          "ruleId": "Project.0002",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net10.0\nRecommended target framework: net11.0",
+              "protected": "Current target framework: net10.0\nRecommended target framework: net11.0"
+            },
+            "kind": "File",
+            "path": "NiftyDataProducer.csproj",
+            "snippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "protectedSnippet": "Current target framework: net10.0\nRecommended target framework: net11.0",
+            "properties": {
+              "CurrentTargetFramework": "net10.0",
+              "RecommendedTargetFramework": "net11.0"
+            }
+          }
+        },
+        {
+          "incidentId": "32597253-b598-4b8d-a396-f62bef27465b",
+          "ruleId": "Api.0003",
+          "description": "Nullable JsonDocument properties deserialize to JsonValueKind.Null ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "using var document = await JsonDocument.ParseAsync(responseStream, cancellationToken: cancellationToken);",
+              "protected": "T:System.Text.Json.JsonDocument"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "using var document = await JsonDocument.ParseAsync(responseStream, cancellationToken: cancellationToken);",
+            "protectedSnippet": "T:System.Text.Json.JsonDocument",
+            "label": "T:System.Text.Json.JsonDocument",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/serialization/9.0/jsondocument-props.md",
+                "isCustom": false
+              }
+            ],
+            "line": 38,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "671f13dc-76d8-45b5-b36e-39f512a8d84b",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);",
+              "protected": "T:System.Net.Http.HttpContent"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);",
+            "protectedSnippet": "T:System.Net.Http.HttpContent",
+            "label": "T:System.Net.Http.HttpContent",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 37,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "c08a7032-dbe6-443c-aade-6961057dc132",
+          "ruleId": "Api.0003",
+          "description": "Breaking change - Streaming HTTP responses enabled by default in browser HTTP clients ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);",
+              "protected": "M:System.Net.Http.HttpContent.ReadAsStreamAsync(System.Threading.CancellationToken)"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "await using var responseStream = await response.Content.ReadAsStreamAsync(cancellationToken);",
+            "protectedSnippet": "M:System.Net.Http.HttpContent.ReadAsStreamAsync(System.Threading.CancellationToken)",
+            "label": "M:System.Net.Http.HttpContent.ReadAsStreamAsync(System.Threading.CancellationToken)",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/default-http-streaming.md",
+                "isCustom": false
+              }
+            ],
+            "line": 37,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "cbb6a5f4-c477-4bb3-ab00-522ea391b579",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "request.Headers.Referrer = new Uri(\u0022https://www.nseindia.in/\u0022);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "request.Headers.Referrer = new Uri(\u0022https://www.nseindia.in/\u0022);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 33,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "954add68-2c0d-42ee-92c7-af1a40754e68",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "request.Headers.Referrer = new Uri(\u0022https://www.nseindia.in/\u0022);",
+              "protected": "M:System.Uri.#ctor(System.String)"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "request.Headers.Referrer = new Uri(\u0022https://www.nseindia.in/\u0022);",
+            "protectedSnippet": "M:System.Uri.#ctor(System.String)",
+            "label": "M:System.Uri.#ctor(System.String)",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 33,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "85e16cf3-5aaa-4f34-84fd-6ae1730ac9bb",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "request.Headers.Referrer = new Uri(\u0022https://www.nseindia.in/\u0022);",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "request.Headers.Referrer = new Uri(\u0022https://www.nseindia.in/\u0022);",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 33,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "422eca07-ff41-4195-8bf3-4914490cd8bd",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var url = $\u0022https://www.nseindia.in/api/option-chain-v3?type={Uri.EscapeDataString(type)}\u0026symbol={Uri.EscapeDataString(symbol)}\u0026expiry={Uri.EscapeDataString(expiry)}\u0022;",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "var url = $\u0022https://www.nseindia.in/api/option-chain-v3?type={Uri.EscapeDataString(type)}\u0026symbol={Uri.EscapeDataString(symbol)}\u0026expiry={Uri.EscapeDataString(expiry)}\u0022;",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 24,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "251ee56c-c008-4af1-800a-bf307bfd3448",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var url = $\u0022https://www.nseindia.in/api/option-chain-v3?type={Uri.EscapeDataString(type)}\u0026symbol={Uri.EscapeDataString(symbol)}\u0026expiry={Uri.EscapeDataString(expiry)}\u0022;",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "var url = $\u0022https://www.nseindia.in/api/option-chain-v3?type={Uri.EscapeDataString(type)}\u0026symbol={Uri.EscapeDataString(symbol)}\u0026expiry={Uri.EscapeDataString(expiry)}\u0022;",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 24,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "232d35b4-3696-48b6-a484-f628952b03cd",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "var url = $\u0022https://www.nseindia.in/api/option-chain-v3?type={Uri.EscapeDataString(type)}\u0026symbol={Uri.EscapeDataString(symbol)}\u0026expiry={Uri.EscapeDataString(expiry)}\u0022;",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "src\\producer\\NseOptionChainProducer.cs",
+            "snippet": "var url = $\u0022https://www.nseindia.in/api/option-chain-v3?type={Uri.EscapeDataString(type)}\u0026symbol={Uri.EscapeDataString(symbol)}\u0026expiry={Uri.EscapeDataString(expiry)}\u0022;",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "2951"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 24,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "8b879996-cc9e-4062-8357-8bb8224cbb59",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: IHost.RunAsync and IHost.StopAsync throw when a BackgroundService fails ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Build().Run();",
+              "protected": "M:Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(Microsoft.Extensions.Hosting.IHost)"
+            },
+            "kind": "File",
+            "path": "Program.cs",
+            "snippet": "builder.Build().Run();",
+            "protectedSnippet": "M:Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(Microsoft.Extensions.Hosting.IHost)",
+            "label": "M:Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(Microsoft.Extensions.Hosting.IHost)",
+            "properties": {
+              "CharCount": "1223"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/extensions/11/ihost-runasync-stopasync-throw-backgroundservice-failure.md",
+                "isCustom": false
+              }
+            ],
+            "line": 31,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "fade0600-5ddd-4448-a11c-b70f31dbef47",
+          "ruleId": "Api.0003",
+          "description": "URI query redaction in IHttpClientFactory logs ",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddHttpClient();",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.HttpClientFactoryServiceCollectionExtensions.AddHttpClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+            },
+            "kind": "File",
+            "path": "Program.cs",
+            "snippet": "builder.Services.AddHttpClient();",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.HttpClientFactoryServiceCollectionExtensions.AddHttpClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)",
+            "label": "M:Microsoft.Extensions.DependencyInjection.HttpClientFactoryServiceCollectionExtensions.AddHttpClient(Microsoft.Extensions.DependencyInjection.IServiceCollection)",
+            "properties": {
+              "CharCount": "1223"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/9.0/query-redaction-logs.md",
+                "isCustom": false
+              }
+            ],
+            "line": 13,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "f1b4a0e0-ba35-4c91-9927-2601bd909e6a",
+          "ruleId": "AzureFunctionsUpgrade.0002",
+          "projectPath": "NiftyDataProducer.csproj",
+          "state": "Active",
+          "location": {
+            "kind": "File",
+            "path": "NiftyDataProducer.csproj"
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
+      "label": "NuGet package upgrade is recommended",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
+      "label": "Behavioral change in selected .NET version",
+      "severity": "Potential",
+      "effort": 1
+    },
+    "AzureFunctionsUpgrade.0002": {
+      "id": "AzureFunctionsUpgrade.0002",
+      "isFeature": true,
+      "description": "When migrating from in-proc to isolated, enable the use of the V2 model for Azure Functions projects and enable Application Insights.",
+      "label": "Enable the use of the V2 model for Azure Functions projects and enable Application Insights.",
+      "severity": "Mandatory",
+      "effort": 3,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2342114",
+          "isCustom": false
+        },
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2341915",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}
