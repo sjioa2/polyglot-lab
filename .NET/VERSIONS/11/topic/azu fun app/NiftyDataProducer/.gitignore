@@ -1,15 +1,4 @@
-# .NET build output
 **/bin/
 **/obj/
-
-# IDE and user-specific state
-.vs/
-**/.vs/
-**/*.user
-
-# Local Functions settings may contain environment-specific values
 **/local.settings.json
-**/Properties/serviceDependencies.local.json
-
-# Temporary project backup files
-*.csproj.Backup.tmp
+.vs/

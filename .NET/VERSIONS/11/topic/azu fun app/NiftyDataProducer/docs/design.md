@@ -1,15 +1,23 @@
 # Design
 
+## Data flow
+
 ```text
 NseOptionChainProducer timer
     -> NSE homepage request (cookie/session bootstrap)
-    -> NSE option-chain API -> records.data items
-    -> Event Hubs producer -> nse-nifty-events emulator
-                                  |
-                                  +-> Azurite dependency
+    -> NSE option-chain API
+    -> records.data array
+    -> one Event Hubs message per array item
+    -> nse-nifty-events local emulator
 ```
 
-`NiftyDataProducer/src/producer/NseOptionChainProducer.cs` uses the isolated worker model and `EventHubProducerClient`. It emits one JSON event per NSE data item to keep event sizes small. `Program.cs` registers the HTTP client and Event Hubs producer. The event shape is:
+Azurite runs beside the Event Hubs emulator as its storage dependency. `Program.cs` registers `IHttpClientFactory` and `EventHubProducerClient`; `src/producer/NseOptionChainProducer.cs` fetches the API response and sends the events.
+
+## Configuration
+
+`local.settings.json` provides `NSE_EXPIRY`, `NSE_SYMBOL`, `NSE_OPTION_CHAIN_TYPE`, `NSE_SCHEDULE`, `EVENT_HUB_NAME`, and `EVENT_HUB_CONNECTION`. The timer defaults to every 30 minutes and runs once at Function startup for local learning.
+
+## Event shape
 
 ```json
 {
@@ -23,4 +31,4 @@ NseOptionChainProducer timer
 }
 ```
 
-Timer schedule, expiry, symbol, API type, hub name, and connection string come from Function app settings.
+One NSE record per message keeps events small. The emulator is a development tool; its behavior and persistence differ from the Azure service.

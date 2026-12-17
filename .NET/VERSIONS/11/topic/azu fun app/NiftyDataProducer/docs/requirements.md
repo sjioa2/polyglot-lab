@@ -2,16 +2,18 @@
 
 ## Goal
 
-Explore Event Hubs by publishing NSE NIFTY option-chain data from a .NET 11 Azure Function to a local Event Hubs emulator.
+Learn the producer side of Azure Event Hubs with a small .NET Azure Function that fetches the NSE NIFTY option chain on a schedule and publishes it locally.
 
-## Requirements
+## Functional requirements
 
-- Fetch the NSE option-chain API with configurable type, symbol, and expiry.
-- Default to `Indices`, `NIFTY`, and expiry `22-Dec-2026`.
-- Run on a configurable timer, defaulting to every 30 minutes.
-- Publish each item in `records.data` to `nse-nifty-events`.
-- Run locally with Podman Compose and Azurite without an Azure subscription.
+- Call `https://www.nseindia.in/api/option-chain-v3` with configurable `type`, `symbol`, and `expiry` query parameters.
+- Default to `Indices`, `NIFTY`, and `22-Dec-2026`.
+- Run on a configurable Azure Functions timer schedule, defaulting to every 30 minutes.
+- Publish the contents of `records.data` to an Event Hub named `nse-nifty-events`.
+- Run locally with Podman Compose, the Event Hubs emulator, and Azurite; no Azure subscription is required.
 
-## Scope limits
+## Boundaries
 
-This is a local learning sample. It does not include an Azure deployment, database, dashboard, or consumer function. NSE availability and response format are external dependencies.
+- Learning sample only; no cloud deployment, database, dashboard, consumer function, or production reliability features.
+- Publish one event per option-chain data item rather than sending the whole response as one potentially large event.
+- NSE availability, request policy, response format, and network access are external dependencies.

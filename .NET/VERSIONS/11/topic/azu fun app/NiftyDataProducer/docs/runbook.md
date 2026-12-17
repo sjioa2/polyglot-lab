@@ -2,14 +2,14 @@
 
 ## Prerequisites
 
+- Podman Desktop or Podman with a Linux machine
 - .NET 11 SDK
 - Azure Functions Core Tools v4
-- Podman with a Linux machine
 - Network access to NSE's API
 
 ## Start the emulator
 
-From the solution folder:
+From the solution folder (the parent folder containing `NiftyDataProducer.slnx`), in PowerShell:
 
 ```powershell
 podman machine start
@@ -18,17 +18,28 @@ podman compose -f infra/compose.yaml up -d
 podman ps
 ```
 
-## Start the Function
+## Run the Function
 
-From the `NiftyDataProducer` project subfolder:
+From the `NiftyDataProducer` project folder, run:
 
 ```powershell
 dotnet run
 ```
 
+The Functions SDK starts the host through `dotnet run`. The Function fetches on startup and then follows `NSE_SCHEDULE`. Update the expiry, symbol, API type, schedule, and local broker settings in `local.settings.json`.
+
+## Stop the emulator
+
+From the solution folder:
+
+```powershell
+podman compose -f infra/compose.yaml down
+```
+
 ## Troubleshooting
 
-- If Podman cannot connect, start its Linux machine first.
-- If the Function cannot connect to Event Hubs, confirm the emulator is running and the connection endpoint is `localhost`.
-- If NSE denies or changes the API response, check Function logs and confirm network access to NSE.
-- Event Hubs emulator data is in-memory and disappears when its container restarts.
+- **Podman cannot connect:** make sure the Podman Linux machine starts, then retry.
+- **Compose complains about the license:** set `$env:ACCEPT_EULA = 'Y'` in the same PowerShell session before starting Compose.
+- **Function cannot connect to Event Hubs:** confirm the emulator is running and `EVENT_HUB_CONNECTION` points to `localhost` for a function running directly on Windows.
+- **NSE returns an error or non-JSON:** check internet access and Function logs. NSE can change API behavior or deny requests.
+- **No events remain after restart:** the emulator does not persist event data across container restarts.
