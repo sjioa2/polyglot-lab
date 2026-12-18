@@ -44,7 +44,7 @@ public sealed class NseOptionChainProducer(
         foreach (var item in items.EnumerateArray())
         {
             using var batch = await producer.CreateBatchAsync(cancellationToken);
-            var payload = JsonSerializer.SerializeToUtf8Bytes(new { fetchedAtUtc, data = item });
+            var payload = JsonSerializer.SerializeToUtf8Bytes(new { symbol, fetchedAtUtc, data = item });
             if (!batch.TryAdd(new EventData(payload)))
             {
                 throw new InvalidOperationException("An option-chain item exceeds the Event Hubs event size limit.");
