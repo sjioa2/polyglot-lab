@@ -1,6 +1,6 @@
-# NIFTY producer Function
+# NIFTY option-chain Functions
 
-This .NET 11 isolated Azure Function fetches the configured NSE NIFTY option chain and sends each item in `records.data` to the local `nse-nifty-events` Event Hub emulator.
+This .NET 11 isolated Azure Function fetches the configured NSE NIFTY option chain and sends each item in `records.data` to the local `nse-nifty-events` Event Hub emulator. The sibling [NiftyDataConsumer](../NiftyDataConsumer/README.md) Function reads batches from that hub and stores snapshots in SQL Server.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ The local Function settings are in `local.settings.json`. Do not commit that fil
 | `EVENT_HUB_NAME` | `nse-nifty-events` | Event Hub entity name |
 | `EVENT_HUB_CONNECTION` | Local emulator connection | Set to an Azure namespace connection string when using Azure |
 
-Each event contains `fetchedAtUtc` and one `data` item, preserving the NSE CE/PE values and strike price.
+Each event contains `symbol`, `fetchedAtUtc`, and one `data` item, preserving the NSE CE/PE values and strike price.
 
 ## Folder map
 
@@ -44,5 +44,6 @@ Each event contains `fetchedAtUtc` and one `data` item, preserving the NSE CE/PE
 - `local.settings.json` — local timer, NSE, storage, and Event Hubs settings
 - `docs/` — requirements, design, and runbook
 - `infra/` — Event Hubs emulator and Azurite configuration
+- `../NiftyDataConsumer/` — batched Event Hubs consumer, SQL schema, and local run instructions
 
 The emulator is for local development. Its events are not retained after a container restart.

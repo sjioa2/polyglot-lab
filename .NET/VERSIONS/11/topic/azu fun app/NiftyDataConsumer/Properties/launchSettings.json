@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "NiftyDataConsumer": {
+      "commandName": "Project",
+      "commandLineArgs": "--port 7288",
+      "launchBrowser": false
+    }
+  }
+}

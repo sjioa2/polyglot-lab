@@ -9,9 +9,12 @@ NseOptionChainProducer timer
     -> records.data array
     -> one Event Hubs message per array item
     -> nse-nifty-events local emulator
+    -> NseOptionChainConsumer batch trigger
+    -> SQL staging table via SqlBulkCopy
+    -> dbo.OptionChainSnapshots
 ```
 
-Azurite runs beside the Event Hubs emulator as its storage dependency. `Program.cs` registers `IHttpClientFactory` and `EventHubProducerClient`; `src/producer/NseOptionChainProducer.cs` fetches the API response and sends the events.
+Azurite runs beside the Event Hubs emulator as its storage/checkpoint dependency. `Program.cs` registers `IHttpClientFactory` and `EventHubProducerClient`; `src/producer/NseOptionChainProducer.cs` fetches the API response and sends the events. The sibling `NiftyDataConsumer` project uses the Event Hubs trigger and a SQL transaction for batch persistence.
 
 ## Configuration
 
@@ -21,6 +24,7 @@ Azurite runs beside the Event Hubs emulator as its storage dependency. `Program.
 
 ```json
 {
+  "symbol": "NIFTY",
   "fetchedAtUtc": "UTC timestamp",
   "data": {
     "expiryDates": "22-Dec-2026",
@@ -31,4 +35,4 @@ Azurite runs beside the Event Hubs emulator as its storage dependency. `Program.
 }
 ```
 
-One NSE record per message keeps events small. The emulator is a development tool; its behavior and persistence differ from the Azure service.
+One NSE record per message keeps events small. The consumer stores the indexed symbol, expiry, strike, and timestamp beside the entire `data` object as JSON. Its unique natural-key index makes writes idempotent across Event Hubs retries. The emulator is a development tool; its behavior and persistence differ from the Azure service.

@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nifty Data Functions",
+    "Projects": [
+      {
+        "Path": "NiftyDataConsumer\\NiftyDataConsumer.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "NiftyDataProducer\\NiftyDataProducer.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
