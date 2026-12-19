@@ -1,49 +1,63 @@
 # Bolt Plan: Local MCP HTTP and Package stdio
 
+**Work Item(s):** `US-101`
 **Parent Unit:** `unit-01-mcp-http-transport`
-**Owner:** Project Owner / Copilot
+**Assignee:** Project Owner
+**Branch:** `13-build-and-verify-an-aspnet-core-net-11-http-mcp-server-with-custom-tools`
 **Created (UTC):** 2026-12-19
-**Status:** Draft — calculator scope amendment awaiting approval
-**Approved By:** Original transport scope approved 2026-12-19; amendment pending
+**Status:** Awaiting Approval
+**Approved By:** Original transport scope approved 2026-12-19; calculator-tools amendment is not approved.
 
-## 1. Objective
-- Keep the local MCP server reachable over Streamable HTTP at `http://localhost:6274`, preserve its NuGet stdio workflow, and expose both operations in `CalculatorTools`.
+## 1. Pre-Flight Stack & Dependency Compatibility Check
 
-## 2. Scope Boundaries
+- **Verified runtime / SDK:** `.NET 11.0.101` SDK, `net11.0` target, verified against `global.json` and both project files.
+- **MCP SDK packages:** `ModelContextProtocol` and `ModelContextProtocol.AspNetCore` `2.5.0`.
+- **New / updated dependencies required:** None.
+- **Lockfile:** Both projects now enable committed `packages.lock.json` files and locked-mode restore; direct package versions remain unchanged.
+- **Shared files impacted:** `Program.cs`, `Tools/CalculatorTools.cs`, the test project, `README.md`, and project-scoped AI-DLC artifacts.
+
+## 2. Objective
+
+- Keep the server local over Streamable HTTP at `http://localhost:6274`, preserve the NuGet stdio workflow, and make the existing calculator and server-time operations usable as MCP tools.
+
+## 3. Scope Boundaries
+
 - **Files to Create/Modify:**
   - `Program.cs`
-  - `DotNetMyFirstMcpServer.csproj`
-  - `.mcp/server.json`
+  - `Tools/CalculatorTools.cs`
+  - `.mcp/server.json` only if package transport metadata proves inconsistent
   - `README.md`
-  - A focused test project under `tests/` if required to exercise both transports.
+  - `tests/DotNetMyFirstMcpServer.Tests/`
   - `aidlc-docs/aidlc-state.md`
   - `aidlc-docs/audit.md`
   - This Bolt's plan and design.
-- **Explicitly Out of Scope for This Bolt:**
-  - Public internet or non-loopback hosting.
-  - Authentication, CORS, deployment infrastructure, and production operations.
-  - Adding MCP tools other than the existing `CalculatorTools` operations `Add` and `GetServerTime`.
+- **Explicitly Out of Scope:**
+  - Public internet hosting, authentication, CORS, deployment infrastructure, and production operations.
+  - Adding tools beyond existing random-number and calculator/server-time operations.
+  - Runtime, target framework, package, or lockfile-policy upgrades.
 
-## 3. Execution Steps
-- [x] **Step 1 — Transport contract:** Existing HTTP and stdio launch behavior matches the approved transport design.
-- [ ] **Step 2 — Tool registration:** Register `CalculatorTools` in both HTTP and stdio server configurations.
-- [ ] **Step 3 — Package metadata and docs:** Describe the calculator tools and retain the local HTTP and package stdio instructions.
-- [ ] **Step 4 — Tests:** Verify tool discovery in both transports and exercise `add` and `get_server_time` over HTTP.
-- [ ] **Step 5 — Verification:** Run the project build and all focused transport/tool tests; validate package metadata.
-- [ ] **Step 6 — State Update:** After approval and implementation, record progress and move the state to `In Review`.
+## 4. Execution Steps
 
-## 4. Definition of Done
-- Local MCP clients can initialize and discover tools through `http://localhost:6274`.
-- The package's declared stdio mode still works for NuGet MCP clients.
-- `add` returns the sum for numeric arguments `a` and `b`; `get_server_time` returns the current UTC time in ISO-8601 format.
-- Both calculator operations are discoverable over HTTP and stdio.
-- Documentation and metadata describe the actual behavior.
-- Focused tests and required build checks pass with no new warnings.
-- Human review is complete.
+- [x] **Step 0 — Preflight:** Verify SDK, target framework, and package versions; record them in the tech-stack contract.
+- [x] **Step 1 — Contracts:** Register `add` and `get_server_time`; return server time through `structuredContent.utcTime` with a text fallback.
+- [x] **Step 2 — Tool registration:** Register `CalculatorTools` for both HTTP and stdio.
+- [x] **Step 3 — Documentation:** Document MCP tool names and local transport usage.
+- [ ] **Step 4 — Tests:** HTTP initialization, discovery, `add`, and structured server-time behavior are covered. Add stdio `tools/list` coverage after approval; current stdio test verifies initialization only.
+- [ ] **Step 5 — Verification:** Restore, Release build, format checks, both dependency audits, and the stdio integration test passed. The full HTTP integration test could not be rerun because the project server already listens on port `6274`; the Debug apphost is locked. Stop the confirmed server and rerun the full suite.
+- [x] **Step 6 — State Update:** Add the story, update the dashboard, and record unresolved approvals and impediments.
 
-## 5. Existing Work Before AI-DLC Approval
-- `Program.cs` currently hosts Streamable HTTP at `http://localhost:6274`.
-- `DotNetMyFirstMcpServer.csproj` currently references the ASP.NET Core MCP package.
-- `README.md` currently documents the local HTTP endpoint.
-- These edits were made before the AI-DLC guide was provided. They are not approval of this Bolt; review and any further code changes are gated on human approval.
-- The original transport scope was approved and implemented; registering calculator tools is a later scope amendment and remains unimplemented pending its plan/design approval.
+## 5. Definition of Done
+
+- Local MCP clients initialize and discover tools through `http://localhost:6274`.
+- NuGet stdio launch behavior remains compatible with its metadata.
+- `add` returns the sum of `a` and `b`; `get_server_time` returns a parseable UTC timestamp in structured content and text fallback.
+- Tests cover tool discovery and invocation over HTTP and stdio.
+- Restore, build, format, tests, and dependency audit results are recorded.
+- The calculator-tools scope amendment and Bolt plan/design receive human approval.
+
+## 6. Existing Work and Approval State
+
+- The original local HTTP and package stdio transport scope is recorded as approved.
+- Calculator-tool registration and structured server-time output already exist in the working tree, and the HTTP-focused integration tests passed.
+- Those implementation changes predate adoption of the v2.0 workflow and do not constitute approval of the scope amendment.
+- Do not make further application-code changes until the Project Owner reviews and approves the story and this plan/design.

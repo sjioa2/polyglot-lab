@@ -61,6 +61,7 @@ dotnet test .\tests\DotNetMyFirstMcpServer.Tests\DotNetMyFirstMcpServer.Tests.cs
 ```
 
 The tests verify MCP initialization over HTTP and stdio, and tool discovery over HTTP.
+For local startup, stdio configuration, tool names, and troubleshooting, see the [AI-DLC local MCP server runbook](aidlc-docs/operations/runbooks/local-mcp-server.md).
 
 ## Publishing to NuGet.org
 
