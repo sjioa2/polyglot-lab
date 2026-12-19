@@ -1,0 +1,8 @@
+# Normalize text files in the repository; respect core.autocrlf on checkout.
+* text=auto
+
+# Do not apply text transformations to .NET binaries or packages.
+*.dll binary
+*.exe binary
+*.pdb binary
+*.nupkg binary
