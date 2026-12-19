@@ -72,6 +72,8 @@ Run the transport integration tests:
 dotnet test .\tests\DotNetMyFirstMcpServer.Tests\DotNetMyFirstMcpServer.Tests.csproj
 ```
 
+Stop any running instance of this project before the full suite; the HTTP integration test starts a server on port `6274`.
+
 Use the MCP `tools/list` request to discover the exact tool names. Current tools are:
 
 | Tool name | Arguments | Expected result |
