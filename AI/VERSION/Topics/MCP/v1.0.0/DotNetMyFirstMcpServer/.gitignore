@@ -1,0 +1,9 @@
+# Build outputs
+**/bin/
+**/obj/
+**/TestResults/
+
+# Visual Studio workspace files
+.vs/
+*.suo
+*.user
