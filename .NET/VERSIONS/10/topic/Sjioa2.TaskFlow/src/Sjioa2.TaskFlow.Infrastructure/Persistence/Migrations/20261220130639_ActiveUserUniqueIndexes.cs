@@ -12,17 +12,17 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropIndex(
                 name: "IX_users_Email",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users");
 
             migrationBuilder.DropIndex(
                 name: "IX_users_Username",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users");
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Email",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Email",
                 unique: true,
@@ -30,7 +30,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Username",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Username",
                 unique: true,
@@ -42,17 +42,17 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropIndex(
                 name: "IX_users_Email",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users");
 
             migrationBuilder.DropIndex(
                 name: "IX_users_Username",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users");
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Email",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Email",
                 unique: true,
@@ -60,7 +60,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Username",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Username",
                 unique: true,

@@ -6,17 +6,17 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialUserSchema : Migration
+    public partial class InitialTaskFlowSchema : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.EnsureSchema(
-                name: "dbo");
+                name: "task_flow");
 
             migrationBuilder.CreateTable(
                 name: "users",
-                schema: "dbo",
+                schema: "task_flow",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -39,7 +39,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Email",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Email",
                 unique: true,
@@ -47,14 +47,14 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Status",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Status")
                 .Annotation("SqlServer:Include", new[] { "CreatedAt" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_users_Username",
-                schema: "dbo",
+                schema: "task_flow",
                 table: "users",
                 column: "Username",
                 unique: true,
@@ -66,7 +66,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "users",
-                schema: "dbo");
+                schema: "task_flow");
         }
     }
 }

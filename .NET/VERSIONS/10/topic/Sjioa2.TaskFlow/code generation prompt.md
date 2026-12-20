@@ -9,7 +9,7 @@
 | ID         | Title                                                                          | Dependencies | Priority | Status |
 | :--------- | :----------------------------------------------------------------------------- | :----------- | :------- | :----- |
 | **US-001** | Scaffold `Sjioa2.TaskFlow` .NET 10 Clean Architecture Solution                 | None         | High     | Ready  |
-| **US-002** | Implement `User` Entity, EF Core 10 Mapping, and SQL Server `dbo.users` Schema | US-001       | High     | Ready  |
+| **US-002** | Implement `User` Entity, EF Core 10 Mapping, and SQL Server `task_flow.users` Schema | US-001       | High     | Ready  |
 
 ---
 
@@ -65,7 +65,7 @@ Sjioa2.TaskFlow.sln
 
 ---
 
-## US-002: Implement User Entity, EF Core 10 Mapping, and SQL Server `dbo.users` Schema
+## US-002: Implement User Entity, EF Core 10 Mapping, and SQL Server `task_flow.users` Schema
 
 - **ID:** US-002
 - **Dependencies:** US-001
@@ -75,7 +75,7 @@ Sjioa2.TaskFlow.sln
 ### User Story
 
 > **As a** .NET backend developer,  
-> **I want to** implement the `User` domain entity, EF Core 10 configuration, and SQL Server `dbo.users` table with native JSON columns,  
+> **I want to** implement the `User` domain entity, EF Core 10 configuration, and SQL Server `task_flow.users` table with native JSON columns,
 > **So that** the application can securely store user identities, profiles, and extensible JSON preferences/metadata with type-safe LINQ querying and soft-delete support.
 
 ### Technical Specification
@@ -93,10 +93,10 @@ Sjioa2.TaskFlow.sln
 - **Timestamps:** Store all `_at` columns as `DATETIMEOFFSET(7)` in UTC (`SYSUTCDATETIME()`).
 - **Security:** Normalize `email` to lowercase before persistence; never expose `password_hash` in API DTOs.
 
-### SQL Server Reference Schema (`dbo.users`)
+### SQL Server Reference Schema (`task_flow.users`)
 
 ```sql
-CREATE TABLE sjioa2_task_flow_db.dbo.users (
+CREATE TABLE task_flow_db.task_flow.users (
     id                 UNIQUEIDENTIFIER  NOT NULL CONSTRAINT DF_users_id DEFAULT NEWSEQUENTIALID(),
     email              NVARCHAR(255)     NOT NULL,
     email_verified_at  DATETIMEOFFSET(7) NULL,
@@ -124,26 +124,26 @@ CREATE TABLE sjioa2_task_flow_db.dbo.users (
 GO
 
 CREATE UNIQUE NONCLUSTERED INDEX UX_users_email_active
-    ON dbo.users (email) WHERE deleted_at IS NULL;
+    ON task_flow.users (email) WHERE deleted_at IS NULL;
 GO
 
 CREATE UNIQUE NONCLUSTERED INDEX UX_users_username_active
-    ON dbo.users (username) WHERE deleted_at IS NULL;
+    ON task_flow.users (username) WHERE deleted_at IS NULL;
 GO
 
 CREATE NONCLUSTERED INDEX IX_users_status_created_at
-    ON dbo.users ([status], created_at DESC) WHERE deleted_at IS NULL;
+    ON task_flow.users ([status], created_at DESC) WHERE deleted_at IS NULL;
 GO
 
-CREATE JSON INDEX IX_users_preferences ON dbo.users (preferences);
-CREATE JSON INDEX IX_users_metadata ON dbo.users (metadata);
+CREATE JSON INDEX IX_users_preferences ON task_flow.users (preferences);
+CREATE JSON INDEX IX_users_metadata ON task_flow.users (metadata);
 GO
 ```
 
 ### Acceptance Criteria
 
 - [ ] `User`, `UserPreferences`, `NotificationSettings`, and `UserMetadata` are created in `Sjioa2.TaskFlow.Domain`.
-- [ ] `UserConfiguration : IEntityTypeConfiguration<User>` configures `dbo.users`, column names/lengths, check constraints, filtered unique indexes, and `ComplexProperty().ToJson()` mappings.
+- [ ] `UserConfiguration : IEntityTypeConfiguration<User>` configures `task_flow.users`, column names/lengths, check constraints, filtered unique indexes, and `ComplexProperty().ToJson()` mappings.
 - [ ] Named global query filter `"SoftDelete"` excludes soft-deleted rows by default and can be bypassed with `IgnoreQueryFilters(["SoftDelete"])`.
 - [ ] Initial EF Core migration generates cleanly and applies without errors against SQL Server.
 - [ ] Unit/integration tests verify user creation, soft-delete filtering, duplicate active email rejection, and LINQ querying on nested `preferences.notifications.email`.

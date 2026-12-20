@@ -7,6 +7,29 @@ namespace Sjioa2.TaskFlow.IntegrationTests;
 public class AppDbContextTests
 {
     [Fact]
+    public void UserTableUsesTaskFlowSchema()
+    {
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseInMemoryDatabase(Guid.CreateVersion7().ToString())
+            .Options;
+
+        using var context = new AppDbContext(options);
+        var userEntity = context.Model.FindEntityType(typeof(User));
+
+        Assert.NotNull(userEntity);
+        Assert.Equal("task_flow", context.Model.GetDefaultSchema());
+        Assert.Equal("task_flow", userEntity.GetSchema());
+
+        var indexes = userEntity.GetIndexes()
+            .ToDictionary(index => index.Properties.Single().Name);
+
+        Assert.True(indexes[nameof(User.Email)].IsUnique);
+        Assert.Equal("[Status] = 0", indexes[nameof(User.Email)].GetFilter());
+        Assert.True(indexes[nameof(User.Username)].IsUnique);
+        Assert.Equal("[Status] = 0", indexes[nameof(User.Username)].GetFilter());
+    }
+
+    [Fact]
     public async Task SoftDeletedUserIsExcludedFromDefaultQueries()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()

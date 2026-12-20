@@ -13,14 +13,15 @@ using Sjioa2.TaskFlow.Infrastructure.Persistence;
 namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261220060542_InitialUserSchema")]
-    partial class InitialUserSchema
+    [Migration("20261220125735_InitialTaskFlowSchema")]
+    partial class InitialTaskFlowSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("task_flow")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
@@ -116,7 +117,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasFilter("[status] <> 2");
 
-                    b.ToTable("users", "dbo");
+                    b.ToTable("users", "task_flow");
                 });
 #pragma warning restore 612, 618
         }

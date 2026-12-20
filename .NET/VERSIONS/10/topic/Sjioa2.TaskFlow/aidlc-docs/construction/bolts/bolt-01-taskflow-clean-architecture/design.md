@@ -17,7 +17,7 @@
 - JSON contracts use UTF-8 `System.Text.Json`; no API DTO will expose `password_hash`.
 
 ## 3. Data Access, Indexing, and Caching
-- Map `User` to `dbo.users` with EF Core 10.
+- Map `User` to `task_flow.users` with EF Core 10.
 - `Guid.CreateVersion7()` supplies application-generated UUIDv7 identifiers.
 - Map preferences, notification settings, and metadata as JSON complex properties stored in SQL Server `nvarchar(max)` columns.
 - Use filtered unique indexes for active email and username, a soft-delete query filter, and a status index including creation time.
@@ -34,6 +34,6 @@
 
 ## 5. Verification Plan
 - Unit tests cover UUIDv7 creation, email normalization, required password hashes, and soft-delete lifecycle behavior.
-- EF Core InMemory integration tests verify the soft-delete query filter; local SQL Server startup verified migration application and `dbo.users` creation.
+- EF Core InMemory integration tests verify the soft-delete query filter; local SQL Server startup verified migration application and `task_flow.users` creation.
 - SQL Server Testcontainers, relational JSON-query behavior, and duplicate active-email enforcement are not yet covered by automated integration tests.
 - Run restore, build, format verification, tests, and a NuGet vulnerability audit.
