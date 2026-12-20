@@ -18,6 +18,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("task_flow")
                 .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
@@ -113,7 +114,7 @@ namespace Sjioa2.TaskFlow.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasFilter("[Status] = 0");
 
-                    b.ToTable("users", "dbo");
+                    b.ToTable("users", "task_flow");
                 });
 #pragma warning restore 612, 618
         }

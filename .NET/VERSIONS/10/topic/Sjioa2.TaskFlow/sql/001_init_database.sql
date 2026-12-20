@@ -1,5 +1,5 @@
-:setvar TaskFlowDatabase sjioa2_task_flow_db
-:setvar TaskFlowLogin sjioa2taskflowuser
+:setvar TaskFlowDatabase task_flow_db
+:setvar TaskFlowLogin taskflowuser
 
 IF DB_ID('$(TaskFlowDatabase)') IS NULL
 BEGIN
@@ -28,6 +28,16 @@ IF DATABASE_PRINCIPAL_ID(N'$(TaskFlowLogin)') IS NULL
 BEGIN
     CREATE USER [$(TaskFlowLogin)] FOR LOGIN [$(TaskFlowLogin)];
 END;
+GO
+
+IF SCHEMA_ID(N'task_flow') IS NULL
+BEGIN
+    EXEC(N'CREATE SCHEMA [task_flow] AUTHORIZATION [$(TaskFlowLogin)]');
+END;
+GO
+
+ALTER USER [$(TaskFlowLogin)] WITH DEFAULT_SCHEMA = [task_flow];
+GRANT CONTROL ON SCHEMA::[task_flow] TO [$(TaskFlowLogin)];
 GO
 
 IF IS_ROLEMEMBER(N'db_owner', N'$(TaskFlowLogin)') = 1

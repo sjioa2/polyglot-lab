@@ -50,7 +50,7 @@
 **so that** local and development environments use the same database and identity.
 
 ### Acceptance Criteria
-- A database bootstrap script creates `sjioa2_task_flow_db`.
+- A database bootstrap script creates `task_flow_db` with the `task_flow` schema.
 - A dedicated application login and database user are created or documented safely.
 - Connection settings support local SQL Server development.
 - Sensitive credentials are not committed to source control.
