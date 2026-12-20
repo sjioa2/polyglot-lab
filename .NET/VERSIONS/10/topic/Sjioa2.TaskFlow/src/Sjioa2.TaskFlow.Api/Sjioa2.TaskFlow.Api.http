@@ -1,0 +1,63 @@
+@Sjioa2.TaskFlow.Api_HostAddress = http://localhost:8080
+@password = ChangeThis-Sample-Password-123!
+
+### List users
+GET {{Sjioa2.TaskFlow.Api_HostAddress}}/api/users?page=1&pageSize=20
+Accept: application/json
+
+### Get a user by ID
+GET {{Sjioa2.TaskFlow.Api_HostAddress}}/api/users/{{createUser.response.body.$.id}}
+Accept: application/json
+
+### Create a user (Development only; request password is hashed server-side)
+# @name createUser
+POST {{Sjioa2.TaskFlow.Api_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "email": "alex.rivera@example.com",
+  "username": "alex_rivera",
+  "password": "{{password}}",
+  "preferences": {
+    "timeZone": "Asia/Kolkata",
+    "language": "en-IN"
+  },
+  "notificationSettings": {
+    "emailEnabled": true,
+    "pushEnabled": true
+  },
+  "metadata": {
+    "externalId": "example-123",
+    "source": "web"
+  }
+}
+
+### Update a user
+PUT {{Sjioa2.TaskFlow.Api_HostAddress}}/api/users/{{createUser.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "email": "alex.rivera@example.com",
+  "username": "alex_rivera",
+  "preferences": {
+    "timeZone": "Asia/Kolkata",
+    "language": "en-IN"
+  },
+  "notificationSettings": {
+    "emailEnabled": true,
+    "pushEnabled": false
+  },
+  "metadata": {
+    "externalId": "example-123",
+    "source": "web"
+  }
+}
+
+### Delete a user (soft delete)
+DELETE {{Sjioa2.TaskFlow.Api_HostAddress}}/api/users/{{createUser.response.body.$.id}}
+
+### Confirm the deleted user is not found
+GET {{Sjioa2.TaskFlow.Api_HostAddress}}/api/users/{{createUser.response.body.$.id}}
+Accept: application/json
+
+###
