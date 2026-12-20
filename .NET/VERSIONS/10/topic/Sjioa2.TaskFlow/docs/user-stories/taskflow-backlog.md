@@ -10,6 +10,7 @@
 | US-006 | Securely hash and verify user passwords | In Review | [#23](https://github.com/sjioa2/polyglot-lab/issues/23) |
 | US-007 | Provide API health and consistent error responses | In Review | [#24](https://github.com/sjioa2/polyglot-lab/issues/24) |
 | US-008 | Prepare TaskFlow for source-controlled collaboration | In Review | [#25](https://github.com/sjioa2/polyglot-lab/issues/25) |
+| US-009 | Reject incomplete user notification settings | In Review | [#27](https://github.com/sjioa2/polyglot-lab/issues/27) |
 
 ## US-001 - Establish the Clean Architecture solution foundation
 
@@ -120,3 +121,14 @@
 - Git attributes normalize text line endings and mark binary assets; Windows solution and command files retain CRLF.
 - No real credentials or local-only artifacts are included.
 - Restore, build, format verification, tests, and NuGet vulnerability audit pass.
+
+## US-009 - Reject incomplete user notification settings
+
+**As an** API client,
+**I want** notification settings to require explicit values,
+**so that** omitted Boolean fields are not silently interpreted as disabled.
+
+### Acceptance Criteria
+- Omitted `emailEnabled` or `pushEnabled` makes the request invalid.
+- Explicit `false` remains a valid value.
+- Regression tests cover omitted and explicitly supplied fields.

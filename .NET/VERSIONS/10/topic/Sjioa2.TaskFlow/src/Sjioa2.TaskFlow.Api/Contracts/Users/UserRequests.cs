@@ -67,10 +67,10 @@ public sealed record UserPreferencesRequest
 public sealed record NotificationSettingsRequest
 {
     /// <summary>Whether email notifications are enabled.</summary>
-    public bool EmailEnabled { get; init; }
+    public required bool EmailEnabled { get; init; }
 
     /// <summary>Whether push notifications are enabled.</summary>
-    public bool PushEnabled { get; init; }
+    public required bool PushEnabled { get; init; }
 }
 
 /// <summary>Editable non-sensitive user metadata.</summary>
