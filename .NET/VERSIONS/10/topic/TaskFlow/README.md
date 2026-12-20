@@ -26,17 +26,25 @@ pending EF Core migrations automatically at startup in Development.
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and replace `CHANGE_ME` with the SQL Server password, then start the API:
+Edit `.env` and replace `CHANGE_ME` with the SQL Server password. On Windows
+with Podman Desktop and SQL Server on the host, start the API using:
 
 ```powershell
-podman compose up --build
+.\scripts\start-podman.ps1
 ```
 
+The script discovers the current Podman machine gateway and supplies it as the
+SQL Server host for that Compose run; it does not write the discovered address
+or credentials back to `.env`. The SQL Server database and login must already
+exist. On other platforms, use `podman compose up --build` if
+`host.containers.internal` is reachable from the container.
+
 The API is available at `http://localhost:8080`; Scalar is at
-`http://localhost:8080/scalar/v1`. The container uses
-`host.containers.internal,1433` to reach the Windows-hosted SQL Server. Update
-the connection string in `.env` if your SQL Server listens on a different port.
-Do not commit `.env`.
+`http://localhost:8080/scalar/v1`. The example `.env` uses
+`host.containers.internal,1433` to reach the Windows-hosted SQL Server. Podman/WSL
+may resolve that alias differently; if the API exits with a SQL connection
+error, see [troubleshoot.md](troubleshoot.md) to test and configure a reachable
+host address. Do not commit `.env`.
 
 ## Create EF Core migrations
 
