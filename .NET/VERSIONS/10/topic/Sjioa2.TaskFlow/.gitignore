@@ -1,0 +1,37 @@
+# .NET build output
+**/bin/
+**/obj/
+**/publish/
+**/TestResults/
+artifacts/
+*.log
+
+# Local SDK and IDE state
+.dotnet/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.bak
+
+# NuGet package archives
+*.nupkg
+*.snupkg
+
+# Coverage output
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

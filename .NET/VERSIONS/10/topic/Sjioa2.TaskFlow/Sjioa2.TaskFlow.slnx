@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src\Sjioa2.TaskFlow.Domain\Sjioa2.TaskFlow.Domain.csproj" />
+  <Project Path="src\Sjioa2.TaskFlow.Application\Sjioa2.TaskFlow.Application.csproj" />
+  <Project Path="src\Sjioa2.TaskFlow.Infrastructure\Sjioa2.TaskFlow.Infrastructure.csproj" />
+  <Project Path="src\Sjioa2.TaskFlow.Api\Sjioa2.TaskFlow.Api.csproj" />
+  <Project Path="tests\Sjioa2.TaskFlow.UnitTests\Sjioa2.TaskFlow.UnitTests.csproj" />
+  <Project Path="tests\Sjioa2.TaskFlow.IntegrationTests\Sjioa2.TaskFlow.IntegrationTests.csproj" />
+</Solution>

@@ -1,0 +1,20 @@
+* text=auto eol=lf
+
+# Keep Windows solution files in their conventional line-ending format.
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Mark common generated or non-text assets as binary.
+*.7z binary
+*.dll binary
+*.exe binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.nupkg binary
+*.pdf binary
+*.pdb binary
+*.png binary
+*.snupkg binary
+*.zip binary

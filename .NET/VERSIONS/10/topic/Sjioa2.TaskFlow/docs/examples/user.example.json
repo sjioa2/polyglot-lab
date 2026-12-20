@@ -1,0 +1,32 @@
+{
+  "id": "0194b8c2-7f3a-7d1e-9a4b-2c8f5e1a9d3b",
+  "email": "alex.rivera@example.com",
+  "email_verified_at": "2026-01-15T10:30:00Z",
+  "username": "alex_rivera",
+  "phone_number": "+919876543210",
+  "phone_verified_at": null,
+  "password_hash": "$argon2id$v=19$m=65536,t=3,p=4$...",
+  "first_name": "Alex",
+  "last_name": "Rivera",
+  "avatar_url": "https://cdn.example.com/avatars/0194b8c2.webp",
+  "role": "user",
+  "status": "active",
+  "locale": "en-IN",
+  "timezone": "Asia/Kolkata",
+  "preferences": {
+    "theme": "dark",
+    "notifications": {
+      "email": true,
+      "sms": false,
+      "push": true
+    }
+  },
+  "metadata": {
+    "signup_source": "web",
+    "referral_code": "WELCOME26"
+  },
+  "last_login_at": "2026-12-20T03:45:12Z",
+  "created_at": "2026-01-15T10:25:00Z",
+  "updated_at": "2026-12-20T03:45:12Z",
+  "deleted_at": null
+}
