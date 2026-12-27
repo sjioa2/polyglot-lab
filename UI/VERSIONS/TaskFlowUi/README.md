@@ -1,0 +1,7 @@
+# TaskFlow UI
+
+The frontend uses the Spring Boot API. By default, Next.js proxies `/api/*` to `http://localhost:8080`; set `API_BASE_URL` in the environment to use a different API origin. No `.env` file is required.
+
+Run with `pnpm dev`. The app uses the API's existing sign-in flow, holds the bearer token in memory only, and therefore requires signing in again after a full page refresh. Public registration and password reset are not available in the current API.
+
+The API persists `onboardingCompletedAt` as nullable user data. An authenticated user can load or update their own profile through `/api/auth/me`, and complete onboarding through `/api/auth/me/onboarding`. Supported roles are `SUPER_ADMIN`, `ADMIN`, `DEVELOPER`, and `END_USER`; legacy codes 1–4 map to the corresponding names. The `/admin/users` screen allows super administrators to create accounts, view all users, and assign multiple roles. Creation requires an email, display name, 12–128 character initial password, and the status code defined by your environment; the API does not define status semantics. Set a primary role (which is included in the role set) and optionally select additional roles. Deliver the initial password through an approved secure channel. Public registration and password reset are not available. The first super-administrator account must be provisioned through a trusted administrative process. End users cannot list user accounts, and the API independently enforces the same access rules.
