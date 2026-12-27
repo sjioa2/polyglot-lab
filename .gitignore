@@ -1,2 +1,50 @@
 .vs/
 .vscode/
+
+# Environment-specific configuration
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+
+# Node.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.turbo/
+.parcel-cache/
+*.tsbuildinfo
+
+# Java and Gradle
+.gradle/
+build/
+target/
+*.class
+
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Python
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+
+# IDE, OS, logs, and crash dumps
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.hprof
+hs_err_pid*
+
+# Local archive containing duplicate workspace instructions
+/UI/VERSIONS/files.zip
