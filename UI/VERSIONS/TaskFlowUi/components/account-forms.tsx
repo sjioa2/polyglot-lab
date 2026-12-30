@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -79,6 +80,7 @@ export function WelcomeScreen() {
 
 export function LoginForm() {
   const { signIn, sessionExpired, signOutNotice } = useAuth();
+  const router = useRouter();
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const {
@@ -94,7 +96,8 @@ export function LoginForm() {
     setBusy(true);
     setNotice("");
     try {
-      await signIn(values.email, values.password);
+      const user = await signIn(values.email, values.password);
+      router.replace(user.onboardingCompletedAt ? "/dashboard" : "/onboarding");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Sign-in failed. Please try again.");
     } finally {
@@ -167,6 +170,7 @@ function ProfileForm({ settings }: { settings: boolean }) {
     defaultValues: {
       displayName: user?.displayName ?? "",
       timeZone: user?.timeZone ?? "UTC",
+      locale: user?.locale ?? "en-US",
       theme: user?.theme ?? "system",
       emailNotificationsEnabled: user?.emailNotificationsEnabled ?? true,
       pushNotificationsEnabled: user?.pushNotificationsEnabled ?? true,
@@ -178,6 +182,7 @@ function ProfileForm({ settings }: { settings: boolean }) {
     reset({
       displayName: user.displayName,
       timeZone: user.timeZone,
+      locale: user.locale,
       theme: user.theme,
       emailNotificationsEnabled: user.emailNotificationsEnabled,
       pushNotificationsEnabled: user.pushNotificationsEnabled,
@@ -230,6 +235,16 @@ function ProfileForm({ settings }: { settings: boolean }) {
           <FormField id="time-zone" label="Time zone" error={errors.timeZone?.message}>
             <TextControl id="time-zone" autoComplete="off" invalid={!!errors.timeZone} {...register("timeZone")} />
           </FormField>
+          {settings && (
+            <FormField id="locale" label="Locale" error={errors.locale?.message}>
+              <TextControl id="locale" autoComplete="off" invalid={!!errors.locale} {...register("locale")} />
+            </FormField>
+          )}
+          {settings && (
+            <FormField id="locale" label="Locale" error={errors.locale?.message}>
+              <TextControl id="locale" autoComplete="off" invalid={!!errors.locale} {...register("locale")} />
+            </FormField>
+          )}
           <FormField id="theme" label="Theme" error={errors.theme?.message}>
             <select id="theme" className="control" {...register("theme")}>
               <option value="system">System</option>

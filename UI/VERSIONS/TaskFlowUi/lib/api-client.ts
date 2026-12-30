@@ -9,7 +9,7 @@ export type CurrentUser = {
   email: string;
   displayName: string;
   /** Legacy primary-role code retained by the existing user API. */
-  role: number;
+  role?: number;
   roles: Array<"SUPER_ADMIN" | "ADMIN" | "DEVELOPER" | "END_USER">;
   status: number;
   timeZone: string;
@@ -17,13 +17,14 @@ export type CurrentUser = {
   theme: "system" | "light" | "dark";
   emailNotificationsEnabled: boolean;
   pushNotificationsEnabled: boolean;
+  mustChangePassword?: boolean;
   onboardingCompletedAt: string | null;
   createdAt: string;
   updatedAt: string;
 };
 
 type RequestOptions = {
-  method?: "GET" | "POST" | "PUT";
+  method?: "GET" | "POST" | "PUT" | "DELETE";
   token?: string;
   body?: unknown;
 };

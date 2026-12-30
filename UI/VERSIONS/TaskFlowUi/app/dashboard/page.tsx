@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { RouteGate } from "@/components/route-gate";
-import { SignOutButton } from "@/components/account-forms";
 import { useAuth } from "@/components/auth-provider";
 
 function DashboardContent() {
@@ -18,7 +17,6 @@ function DashboardContent() {
             <p className="eyebrow">TASKFLOW</p>
             <h1 className="dashboard-title">Hi, {user.displayName.split(" ")[0]}</h1>
           </div>
-          <SignOutButton />
         </div>
         <div className="dashboard-cards">
           <section className="info-card">

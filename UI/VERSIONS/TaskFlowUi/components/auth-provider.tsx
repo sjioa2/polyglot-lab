@@ -27,23 +27,27 @@ type LoginResponse = {
 type AuthContextValue = {
   token: string | null;
   user: CurrentUser | null;
+  restoringSession: boolean;
   sessionExpired: boolean;
   signOutNotice: string;
-  signIn: (email: string, password: string) => Promise<void>;
+  signIn: (email: string, password: string) => Promise<CurrentUser>;
   signOut: () => Promise<void>;
   updateProfile: (values: ProfileValues) => Promise<void>;
   completeOnboarding: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+const SESSION_TOKEN_KEY = "taskflow.session.token";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<CurrentUser | null>(null);
+  const [restoringSession, setRestoringSession] = useState(true);
   const [sessionExpired, setSessionExpired] = useState(false);
   const [signOutNotice, setSignOutNotice] = useState("");
 
   const handleUnauthorized = useCallback(() => {
+    window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
     setToken(null);
     setUser(null);
     setSessionExpired(true);
@@ -53,6 +57,37 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUnauthorizedHandler(handleUnauthorized);
     return () => setUnauthorizedHandler(null);
   }, [handleUnauthorized]);
+
+  useEffect(() => {
+    const savedToken = window.sessionStorage.getItem(SESSION_TOKEN_KEY);
+    if (!savedToken) {
+      queueMicrotask(() => setRestoringSession(false));
+      return;
+    }
+    let active = true;
+    resetUnauthorizedHandling();
+    queueMicrotask(() => {
+      if (active) setToken(savedToken);
+    });
+    void apiRequest<ApiResponse<CurrentUser>>("/api/auth/me", { token: savedToken })
+      .then((current) => {
+        if (!active) return;
+        if (!current.success || !current.data) throw new Error(current.message || "Profile unavailable.");
+        setUser(current.data);
+      })
+      .catch(() => {
+        if (!active) return;
+        window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+        setToken(null);
+        setUser(null);
+      })
+      .finally(() => {
+        if (active) setRestoringSession(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
     setSessionExpired(false);
@@ -65,13 +100,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (!response.token) throw new Error("The server did not return a sign-in token.");
     setToken(response.token);
+    window.sessionStorage.setItem(SESSION_TOKEN_KEY, response.token);
 
     try {
       const current = await apiRequest<ApiResponse<CurrentUser>>("/api/auth/me", {
         token: response.token,
       });
       setUser(current.data);
+      return current.data;
     } catch (error) {
+      window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
       setToken(null);
       setUser(null);
       throw error;
@@ -92,6 +130,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setSignOutNotice("You were signed out locally, but the server logout could not be confirmed.");
       }
     } finally {
+      window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
       setToken(null);
       setUser(null);
     }
@@ -102,7 +141,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const result = await apiRequest<ApiResponse<CurrentUser>>("/api/auth/me", {
       method: "PUT",
       token,
-      body: { ...values, locale: user.locale },
+      body: values,
     });
     setUser(result.data);
   }, [token, user]);
@@ -120,6 +159,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       token,
       user,
+      restoringSession,
       sessionExpired,
       signOutNotice,
       signIn,
@@ -127,7 +167,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       updateProfile,
       completeOnboarding,
     }),
-    [token, user, sessionExpired, signOutNotice, signIn, signOut, updateProfile, completeOnboarding],
+    [token, user, restoringSession, sessionExpired, signOutNotice, signIn, signOut, updateProfile, completeOnboarding],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

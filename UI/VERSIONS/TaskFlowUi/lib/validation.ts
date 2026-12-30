@@ -24,6 +24,7 @@ export const resetSchema = z.object({ email });
 export const profileSchema = z.object({
   displayName: z.string().trim().min(1, "Enter your display name."),
   timeZone: z.string().trim().min(1, "Enter a time zone."),
+  locale: z.string().trim().min(1, "Enter a locale."),
   theme: z.enum(["system", "light", "dark"]),
   emailNotificationsEnabled: z.boolean(),
   pushNotificationsEnabled: z.boolean(),

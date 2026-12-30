@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth-provider";
+import { AppHeader } from "@/components/app-header";
 
 type GateMode = "public" | "protected" | "onboarding" | "super-admin";
 
@@ -14,12 +15,13 @@ export function RouteGate({
   children: ReactNode;
 }) {
   const router = useRouter();
-  const { token, user } = useAuth();
+  const { token, user, restoringSession } = useAuth();
 
   let destination: string | null = null;
   let ready = false;
 
-  if (mode === "public") {
+  if (restoringSession) {
+  } else if (mode === "public") {
     if (!token) ready = true;
     else if (user) destination = user.onboardingCompletedAt ? "/dashboard" : "/onboarding";
   } else if (!token) {
@@ -42,5 +44,10 @@ export function RouteGate({
     return <div className="loading-state" role="status">Loading your workspace…</div>;
   }
 
-  return children;
+  return (
+    <div className="app-shell">
+      <AppHeader />
+      <main className="app-content">{children}</main>
+    </div>
+  );
 }
